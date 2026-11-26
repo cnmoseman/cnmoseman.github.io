@@ -5,9 +5,9 @@ Personal portfolio of Carter Moseman, a cybersecurity professional building tool
 ## Projects
 
 - [HTB Study Trackers](https://cnmoseman.github.io/htb-study-trackers/): day-by-day plans and notes vaults for every Hack The Box certification path.
-- Hemo OS: a curated Kali Linux workstation, rebuilt clean for every engagement (coming soon).
+- [Hemo OS](https://cnmoseman.github.io/hemo-os/): a curated Kali Linux workstation, rebuilt clean for every engagement (coming soon).
 - Hannibal: an offensive-security assistant (coming soon).
-- The GIAC Index: how to build an index that beats the clock on open-book GIAC exams (coming soon).
+- [The GIAC Index](https://cnmoseman.github.io/giac-index/): how to build an index that beats the clock on open-book GIAC exams (coming soon).
 
 A static site, no build step, served by GitHub Pages.
 
