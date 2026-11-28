@@ -7,8 +7,11 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#efece4">
 <script>
-  /* apply the saved theme before first paint (Bone light is the default; Graphite is dark) */
-  try { if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}
+  /* apply the saved theme before first paint (a saved choice wins; otherwise follow the system setting; Bone is light, Graphite is dark) */
+  (function () {
+    var saved = null; try { saved = localStorage.getItem("theme"); } catch (e) {}
+    if (saved === "dark" || (saved !== "light" && window.matchMedia && matchMedia("(prefers-color-scheme:dark)").matches)) document.documentElement.dataset.theme = "dark";
+  })();
   /* print grain: one 256px tile of random light and dark pixels at device resolution, tiled into the page
      background only (see the "print grain" rule). Each pixel is white or black with an opacity
      that clusters near zero, so it reads as fine paper grain rather than static. Without canvas the page simply stays flat. */

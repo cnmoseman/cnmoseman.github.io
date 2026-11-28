@@ -7,8 +7,11 @@
 <meta name="description" content="Carter Moseman, a cybersecurity professional building tools for the community: HTB Study Trackers for Hack The Box certifications, Hemo OS, a Kali workstation rebuilt clean for every engagement, Hannibal, an offensive-security cockpit, and The Short Stack Method, a guide to indexing open-book GIAC exams.">
 <meta name="theme-color" content="#efece4">
 <script>
-  /* apply the saved theme before first paint (Bone light is the default; Graphite is dark) */
-  try { if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}
+  /* apply the saved theme before first paint (a saved choice wins; otherwise follow the system setting; Bone is light, Graphite is dark) */
+  (function () {
+    var saved = null; try { saved = localStorage.getItem("theme"); } catch (e) {}
+    if (saved === "dark" || (saved !== "light" && window.matchMedia && matchMedia("(prefers-color-scheme:dark)").matches)) document.documentElement.dataset.theme = "dark";
+  })();
   /* print grain: one 256px tile of random light and dark pixels at device resolution, tiled into the page
      background only (see the "print grain" rule). Each pixel is white or black with an opacity
      that clusters near zero, so it reads as fine paper grain rather than static. Without canvas the page simply stays flat. */
@@ -532,7 +535,7 @@ footer{margin-top:clamp(8px,2vw,24px)}
     });
   })();
 
-  /* light/dark toggle (Bone is the default; the choice is remembered in this browser) */
+  /* light/dark toggle (follows the system setting until you choose; the choice is remembered in this browser) */
   (function () {
     var root = document.documentElement, btn = document.getElementById("theme-toggle"),
         meta = document.querySelector('meta[name="theme-color"]');
@@ -555,6 +558,14 @@ footer{margin-top:clamp(8px,2vw,24px)}
       document.startViewTransition(flip).ready.catch(function () {}); /* a second click mid-sweep skips the first; that is fine */
     });
     sync();
+    /* until a choice is saved, keep following the system setting if it changes while the page is open */
+    var mq = window.matchMedia && matchMedia("(prefers-color-scheme:dark)");
+    if (mq && mq.addEventListener) mq.addEventListener("change", function (e) {
+      var saved = null; try { saved = localStorage.getItem("theme"); } catch (x) {}
+      if (saved) return;
+      if (e.matches) root.dataset.theme = "dark"; else delete root.dataset.theme;
+      sync();
+    });
   })();
 
   /* saved progress (same-origin localStorage, written by the trackers), summed up on the HTB card */
