@@ -6,37 +6,94 @@
 <title>Page not found · Carter Moseman</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#efece4">
+<script>
+  /* apply the saved theme before first paint (Bone light is the default; Graphite is dark) */
+  try { if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}
+  /* print grain: one 256px tile of random light and dark pixels at device resolution, tiled into the page
+     background only (see the "print grain" rule). Each pixel is white or black with an opacity
+     that clusters near zero, so it reads as fine paper grain rather than static. Without canvas the page simply stays flat. */
+  try {
+    const n = 256, dpr = Math.min(2, devicePixelRatio || 1), c = document.createElement("canvas");
+    c.width = c.height = n;
+    const ctx = c.getContext("2d"), img = ctx.createImageData(n, n), px = new Uint32Array(img.data.buffer);
+    for (let i = 0; i < px.length; i++) {
+      const v = (Math.random() + Math.random() + Math.random()) / 3 - .5;
+      px[i] = (Math.min(255, Math.abs(v) * 180) << 24 >>> 0) | (v > 0 ? 0xffffff : 0);
+    }
+    ctx.putImageData(img, 0, 0);
+    const r = document.documentElement.style;
+    r.setProperty("--grain", `url(${c.toDataURL()})`);
+    r.setProperty("--grain-size", n / dpr + "px");
+  } catch (e) {}
+  try { if (document.documentElement.dataset.theme === "dark") document.querySelector('meta[name="theme-color"]').content = "#141413"; } catch (e) {}
+</script>
 <link rel="icon" href="/assets/favicon-cm.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Science+Gothic:wdth,wght@125..150,600..700&family=Atkinson+Hyperlegible+Next:wght@400;700&display=swap">
 <style>
-:root{--bg:#efece4;--text:#1b1a17;--muted:#575349;--line:#d8d2c4;--site:#1b1a17;--site-ink:#efece4;
-  --f:"Atkinson Hyperlegible Next","Helvetica Neue",Arial,sans-serif;--d:"Science Gothic","Arial Black",sans-serif;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141413;--text:#ecebe6;--muted:#a8a59d;--line:#2e2d2a;--site:#e4e0d4;--site-ink:#141413;color-scheme:dark}}
+/* Same look and palettes as the home page: Science Gothic headline, Atkinson Hyperlegible Next text, one pixel-notched button, the pixel ridge below. */
+@property --n{syntax:"<length>";inherits:true;initial-value:9px}
+:root{--f:"Atkinson Hyperlegible Next","Helvetica Neue",Arial,sans-serif;--s:"Science Gothic","Arial Black",sans-serif;--ease:cubic-bezier(.16,1,.3,1);color-scheme:light;
+  --bg:#efece4;--text:#1b1a17;--muted:#575349;--dim:#6b665b;--line:#d8d2c4;--site:#1b1a17;--site-ink:#efece4;
+  --r-back:#e3ded2;--r-back-top:#d8d2c4;--r-front:#d6cfbf;--r-front-top:#c2baa7;--star:#cbc4b4;--star-hi:#8f887a;}
+:root[data-theme="dark"]{
+  --bg:#141413;--text:#ecebe6;--muted:#a8a59d;--dim:#8f8c84;--line:#2e2d2a;--site:#e4e0d4;--site-ink:#141413;
+  --r-back:#1b1b19;--r-back-top:#2a2927;--r-front:#262522;--r-front-top:#3c3a36;--star:#3d3c38;--star-hi:#8f8c84;
+  color-scheme:dark;
+}
 *{box-sizing:border-box}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--text);font-family:var(--f);display:grid;place-items:center;padding:24px}
-.card{display:flex;flex-direction:column;align-items:flex-start;gap:20px;max-width:30rem}
-.mark{width:52px;height:52px;display:block}
-.mark .t{fill:var(--site)}.mark .l{fill:var(--site-ink)}
-.code{font:700 clamp(56px,16vw,104px)/.9 var(--d);font-stretch:150%;letter-spacing:.02em;margin:0}
-h1{font:700 clamp(20px,4vw,26px)/1.1 var(--d);font-stretch:125%;letter-spacing:-.01em;margin:0;text-transform:uppercase}
-p{margin:0;color:var(--muted);font-size:17px;line-height:1.5}
-a.home{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--text);text-decoration:none;border-bottom:1.5px solid var(--line);font:700 13px var(--d);font-stretch:125%;text-transform:uppercase;letter-spacing:.08em}
-a.home:hover{border-color:var(--text)}
-svg.arr{width:1em;height:1em}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.5 var(--f);-webkit-font-smoothing:antialiased;display:grid;grid-template-rows:1fr auto}
+body{background-image:var(--grain,none);background-size:var(--grain-size,256px)}
+::selection{background:var(--site);color:var(--site-ink)}
 :focus-visible{outline:2px solid var(--site);outline-offset:3px}
+.card{display:grid;justify-items:center;align-content:center;gap:18px;text-align:center;padding:48px 24px 24px}
+.mark .t{fill:var(--text)}.mark .l{fill:var(--bg)}
+p.code{color:var(--text);display:flex;align-items:center;gap:.16em;margin:0;font:700 clamp(56px,16vw,128px)/.9 var(--s);font-stretch:150%;letter-spacing:.02em}
+.code svg{height:.74em;width:.74em}
+h1{margin:0;font:700 clamp(20px,4vw,26px)/1.1 var(--s);font-stretch:125%;letter-spacing:-.01em;text-transform:uppercase}
+p{margin:0;color:var(--muted);font-size:17px}
+.pbtn{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:14px;padding:0 20px;color:var(--site-ink);font:700 14px/1 var(--f);text-decoration:none;transition:--n .25s var(--ease)}
+.pbtn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--site);clip-path:polygon(0 0,calc(100% - var(--n)) 0,calc(100% - var(--n)) var(--n),100% var(--n),100% 100%,var(--n) 100%,var(--n) calc(100% - var(--n)),0 calc(100% - var(--n)))}
+.pbtn:hover,.pbtn:focus-visible{--n:0px}
+.pbtn svg{width:1em;height:1em;transition:transform .25s var(--ease)}
+.pbtn:hover svg{transform:translateX(3px)}
+#ridge{display:block;width:100%;height:clamp(110px,16vw,220px);shape-rendering:crispEdges}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <main class="card">
-  <svg class="mark" viewBox="0 0 100 100" aria-label="Carter Moseman" role="img"><path class="t" d="M14 0 L72 0 L100 28 L100 86 A14 14 0 0 1 86 100 L14 100 A14 14 0 0 1 0 86 L0 14 A14 14 0 0 1 14 0 Z"/><g class="l"><g transform="translate(10.000 61.259) scale(0.01608 -0.01608)"><path d="M223.3262939453125 1111.087646484375Q223.3262939453125 1284.1087646484375 318.2462158203125 1349.0543823242188Q413.1661376953125 1414 599.057373046875 1414H1711.2551879882812Q1898.1826782226562 1414 1993.58447265625 1349.0543823242188Q2088.9862670898438 1284.1087646484375 2088.9862670898438 1111.087646484375V922.3157348632812L1676.5695190429688 846.3671264648438V1059.1693115234375Q1676.5695190429688 1059.1693115234375 1676.5695190429688 1059.1693115234375Q1676.5695190429688 1059.1693115234375 1676.5695190429688 1059.1693115234375H635.7430419921875Q635.7430419921875 1059.1693115234375 635.7430419921875 1059.1693115234375Q635.7430419921875 1059.1693115234375 635.7430419921875 1059.1693115234375V340.8306884765625Q635.7430419921875 340.8306884765625 635.7430419921875 340.8306884765625Q635.7430419921875 340.8306884765625 635.7430419921875 340.8306884765625H1683.6057739257812Q1683.6057739257812 340.8306884765625 1683.6057739257812 340.8306884765625Q1683.6057739257812 340.8306884765625 1683.6057739257812 340.8306884765625V579.6328735351562L2096.0225219726562 498.72052001953125V300.912353515625Q2096.0225219726562 120.37310791015625 2003.5482177734375 53.186553955078125Q1911.0739135742188 -14 1718.2914428710938 -14H599.057373046875Q406.27490234375 -14 314.80059814453125 53.427490234375Q223.3262939453125 120.85498046875 223.3262939453125 300.912353515625Z"/></g><g transform="translate(46.622 61.259) scale(0.01608 -0.01608)"><path d="M247.77191162109375 0V1400H629.9711303710938L1373.0890502929688 618.3329772949219L2068.8338623046875 1400H2449.6494140625V0H2037.232666015625V877.5704040527344L1337.187255859375 96.9940185546875L603.2763061523438 864.5990905761719V0Z"/></g></g></svg>
-  <p class="code">404</p>
-  <h1>Page not found</h1>
+  <p class="code" aria-label="404">4<svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path class="t" d="M14 0 L72 0 L100 28 L100 86 A14 14 0 0 1 86 100 L14 100 A14 14 0 0 1 0 86 L0 14 A14 14 0 0 1 14 0 Z"/><g class="l"><g transform="translate(10.000 61.259) scale(0.01608 -0.01608)"><path d="M223.3262939453125 1111.087646484375Q223.3262939453125 1284.1087646484375 318.2462158203125 1349.0543823242188Q413.1661376953125 1414 599.057373046875 1414H1711.2551879882812Q1898.1826782226562 1414 1993.58447265625 1349.0543823242188Q2088.9862670898438 1284.1087646484375 2088.9862670898438 1111.087646484375V922.3157348632812L1676.5695190429688 846.3671264648438V1059.1693115234375Q1676.5695190429688 1059.1693115234375 1676.5695190429688 1059.1693115234375Q1676.5695190429688 1059.1693115234375 1676.5695190429688 1059.1693115234375H635.7430419921875Q635.7430419921875 1059.1693115234375 635.7430419921875 1059.1693115234375Q635.7430419921875 1059.1693115234375 635.7430419921875 1059.1693115234375V340.8306884765625Q635.7430419921875 340.8306884765625 635.7430419921875 340.8306884765625Q635.7430419921875 340.8306884765625 635.7430419921875 340.8306884765625H1683.6057739257812Q1683.6057739257812 340.8306884765625 1683.6057739257812 340.8306884765625Q1683.6057739257812 340.8306884765625 1683.6057739257812 340.8306884765625V579.6328735351562L2096.0225219726562 498.72052001953125V300.912353515625Q2096.0225219726562 120.37310791015625 2003.5482177734375 53.186553955078125Q1911.0739135742188 -14 1718.2914428710938 -14H599.057373046875Q406.27490234375 -14 314.80059814453125 53.427490234375Q223.3262939453125 120.85498046875 223.3262939453125 300.912353515625Z"/></g><g transform="translate(46.622 61.259) scale(0.01608 -0.01608)"><path d="M247.77191162109375 0V1400H629.9711303710938L1373.0890502929688 618.3329772949219L2068.8338623046875 1400H2449.6494140625V0H2037.232666015625V877.5704040527344L1337.187255859375 96.9940185546875L603.2763061523438 864.5990905761719V0Z"/></g></g></svg>4</p>
+  <h1>Page Not Found</h1>
   <p>That page doesn't exist, or it moved. Let's get you back.</p>
-  <a class="home" href="/">Back to home <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 3.8 12.7 8l-4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <a class="pbtn" href="/">Back to home <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 3.8 12.7 8l-4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 </main>
+<svg id="ridge" viewBox="0 0 240 34" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+<script>
+  /* the home page footer ridge, with a single lost flag */
+  (function () {
+    var W = 240, H = 34, seed = 11, out = "";
+    function r() { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
+    function hill(lo, hi) {
+      var h = (lo + hi) >> 1, a = [];
+      while (a.length < W) {
+        h = Math.max(lo, Math.min(hi, h + Math.floor(r() * 7) - 3));
+        for (var run = 3 + Math.floor(r() * 10); run-- && a.length < W;) a.push(h);
+      }
+      return a;
+    }
+    function rect(x, y, w, h, f) { out += "<rect x=\"" + x + "\" y=\"" + y + "\" width=\"" + (w + .03) + "\" height=\"" + (h + .03) + "\" style=\"fill:" + f + "\"/>"; }
+    for (var i = 0; i < 40; i++) rect(Math.floor(r() * W), Math.floor(r() * 12), 1, 1, r() > .8 ? "var(--star-hi)" : "var(--star)");
+    var back = hill(13, 22), front = hill(4, 12);
+    back.forEach(function (h, x) { rect(x, H - h, 1, h, "var(--r-back)"); rect(x, H - h, 1, 1, "var(--r-back-top)"); });
+    front.forEach(function (h, x) { rect(x, H - h, 1, h, "var(--r-front)"); rect(x, H - h, 1, 1, "var(--r-front-top)"); });
+    var x = 120, top = H - front[x];
+    rect(x, top - 7, 1, 7, "var(--text)"); rect(x + 1, top - 7, 4, 3, "var(--text)");
+    document.getElementById("ridge").innerHTML = out;
+  })();
+</script>
 </body>
 </html>
