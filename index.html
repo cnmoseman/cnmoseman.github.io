@@ -242,6 +242,12 @@ a.card:hover::after{opacity:1}
 .certs .row:is(:hover,:focus-visible,[aria-expanded="true"]) span{color:var(--site-ink)}
 .certs .row:focus-visible{outline-offset:-4px;outline-color:var(--site-ink)}
 /* cert dropdown: the chevron opens a short description and five skills under the row */
+/* JQR qualifications: a plain ruled list under the certifications, no dropdowns or links */
+.sub{margin:clamp(40px,5vw,64px) 0 16px;color:var(--dim);text-align:center}
+.quals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.quals li{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.quals b{font:700 clamp(14px,1.2vw,16px)/1.2 var(--s);font-stretch:125%;letter-spacing:.01em}
+.quals i{font-style:normal;color:var(--dim);white-space:nowrap}
 .certs .wip{grid-column:1/-1}
 .certs .wip .row{grid-template-columns:104px minmax(0,1fr) auto auto}
 .certs .wip i{display:inline-flex;align-items:center;gap:8px;font-style:normal;color:var(--dim);white-space:nowrap}
@@ -282,7 +288,7 @@ footer{margin-top:clamp(8px,2vw,24px)}
 #ridge .flag:hover text{opacity:1}
 .foot{align-items:center;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding:18px var(--gutter) 26px;background:var(--r-front);color:var(--muted);font-size:14px}
 
-@media (max-width:860px){.tab{display:none}.bar{grid-template-columns:1fr auto}.projects,.certs{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:860px){.tab{display:none}.bar{grid-template-columns:1fr auto}.projects,.certs,.quals{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:520px){.home span{display:none}.certs .row{grid-template-columns:88px minmax(0,1fr) auto}.certs .wip .row{grid-template-columns:88px minmax(0,1fr) auto}.certs .wip i{grid-column:2;grid-row:2}.certs .wip .chev{grid-column:3;grid-row:1}.card{--n:16px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
@@ -382,7 +388,7 @@ footer{margin-top:clamp(8px,2vw,24px)}
   </section>
 
   <section class="sec page" id="certs" aria-labelledby="certs-h">
-    <div class="sec-h"><span class="caps">8 earned · 1 in progress</span><h2 id="certs-h">Certifications</h2></div>
+    <div class="sec-h"><span class="caps">8 earned · 1 in progress · 4 JQR</span><h2 id="certs-h">Certifications</h2></div>
     <!-- To add a certification: copy one <li>; the ticker ribbon at the top is built from this list. -->
     <ul class="certs">
       <!-- The cert being worked on: when it's earned, drop class="wip" and the "In progress" label, add a "Verify mine" link like the rows below, and update the count above. -->
@@ -404,6 +410,14 @@ footer{margin-top:clamp(8px,2vw,24px)}
         <div class="det" id="cd-GPYC"><div><p>Writing and analysing working Python: core programming concepts, common libraries, custom tools, and automating work against systems, networks, websites and databases.</p><p class="caps">Top skills</p><ul class="skills"><li>Python Basics</li><li>Regular Expressions</li><li>Packet Analysis With Python</li><li>Database Interaction</li><li>Website Interaction</li></ul><div class="links"><a class="pbtn" href="https://www.giac.org/certifications/python-coder-gpyc/" target="_blank" rel="noopener">Certification page <svg class="ic go" viewBox="0 0 16 16" aria-hidden="true"><use href="#arr"/></svg></a><a class="pbtn ghost verify" href="https://www.credly.com/badges/88518252-7df6-4cd4-ae0a-5c8161a25263" target="_blank" rel="noopener"><span class="roll">Verify mine</span> <svg class="ic go" viewBox="0 0 16 16" aria-hidden="true"><use href="#arr"/></svg></a></div></div></div></li>
       <li><button class="row" type="button" aria-expanded="false" aria-controls="cd-GFACT"><b>GFACT</b><span>GIAC Foundational Cybersecurity Technologies</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <div class="det" id="cd-GFACT"><div><p>The foundations a cybersecurity career starts from: practical skills in computers, technology and security fundamentals.</p><p class="caps">Top skills</p><ul class="skills"><li>Computer Networking</li><li>Operating System Fundamentals</li><li>Programming Fundamentals</li><li>Exploitation Fundamentals</li><li>Forensics Fundamentals</li></ul><div class="links"><a class="pbtn" href="https://www.giac.org/certifications/foundational-cybersecurity-technologies-gfact/" target="_blank" rel="noopener">Certification page <svg class="ic go" viewBox="0 0 16 16" aria-hidden="true"><use href="#arr"/></svg></a><a class="pbtn ghost verify" href="https://www.credly.com/badges/4bb19b56-08d6-4f12-9bdb-bae20bd8d08d" target="_blank" rel="noopener"><span class="roll">Verify mine</span> <svg class="ic go" viewBox="0 0 16 16" aria-hidden="true"><use href="#arr"/></svg></a></div></div></div></li>
+    </ul>
+    <!-- Job Qualification Requirements: work-role qualifications, listed without verify links. Add one <li> per qualification. -->
+    <h3 class="sub caps" id="jqr-h">Job qualifications (JQR)</h3>
+    <ul class="quals" aria-labelledby="jqr-h">
+      <li><b>Host Analyst</b><i class="caps">Senior</i></li>
+      <li><b>Host Analyst</b><i class="caps">Basic</i></li>
+      <li><b>Network Analyst</b><i class="caps">Basic</i></li>
+      <li><b>Network Technician</b><i class="caps">Basic</i></li>
     </ul>
   </section>
 
@@ -529,7 +543,7 @@ footer{margin-top:clamp(8px,2vw,24px)}
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
     }, { rootMargin: "0px 0px -8% 0px" });
-    document.querySelectorAll(".sec-h, .projects > li, .certs > li, .contact > *").forEach(function (el, i) {
+    document.querySelectorAll(".sec-h, .projects > li, .certs > li, .sub, .quals > li, .contact > *").forEach(function (el, i) {
       if (el.matches("li")) el.style.setProperty("--rd", (i % 2) * 90 + "ms");
       el.classList.add("rv"); io.observe(el);
     });
