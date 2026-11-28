@@ -107,6 +107,7 @@ section[id]{scroll-margin-top:124px}
 /* pixel buttons */
 .pbtn{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border:0;background:none;color:var(--site-ink);font:700 14px/1 var(--f);text-decoration:none;cursor:pointer;white-space:nowrap;transition:--n .25s var(--ease),color .2s}
 .pbtn::before,.pbtn.ghost::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--site);clip-path:var(--notch)}
+.pbtn[hidden]{display:none}
 .pbtn.ghost{color:var(--site)}
 .pbtn.ghost::after{inset:1px;background-color:var(--bg);transition:opacity .2s}
 .pbtn:hover,.pbtn:focus-visible{--n:0px}
@@ -162,6 +163,7 @@ section[id]{scroll-margin-top:124px}
 /* sections fade up as they scroll into view (added by script, so without it everything is simply visible) */
 .rv{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease) var(--rd,0ms),transform .7s var(--ease) var(--rd,0ms)}
 .rv.in{opacity:1;transform:none}
+@media print{.rv{opacity:1;transform:none}}
 
 /* section headings */
 .sec{padding-bottom:clamp(88px,11vw,144px)}
@@ -439,6 +441,7 @@ footer{margin-top:clamp(8px,2vw,24px)}
       var out = "";
       document.querySelectorAll(".certs > li:not(.wip)").forEach(function (li) {
         var code = li.querySelector("b").textContent, a = li.querySelector("a.verify");
+        if (!a) return;
         out += '<a class="it" href="' + a.href + '" target="_blank" rel="noopener" title="Verify ' + code + '"' + (dup ? ' tabindex="-1"' : "") + "><b>" + code + "</b><span>" + li.querySelector(".row span").textContent + "</span>" + px("plus") + "</a>";
       });
       return '<div class="grp"' + (dup ? ' aria-hidden="true"' : "") + ">" + out + "</div>";
@@ -461,7 +464,7 @@ footer{margin-top:clamp(8px,2vw,24px)}
       var c = text[i] === " " ? "&nbsp;" : text[i];
       out += '<span class="rc" style="--d:' + i * 12 + 'ms"><span>' + c + "</span><span>" + c + "</span></span>";
     }
-    el.setAttribute("aria-label", text);
+    (el.matches("a,button") ? el : el.closest("a,button") || el).setAttribute("aria-label", text);
     el.innerHTML = '<span class="rl" aria-hidden="true">' + out + "</span>";
   }
   document.querySelectorAll(".roll").forEach(function (el) { roll(el, el.textContent.trim()); });
@@ -536,7 +539,6 @@ footer{margin-top:clamp(8px,2vw,24px)}
     function sync() {
       var dark = root.dataset.theme === "dark";
       btn.setAttribute("aria-pressed", dark);
-      btn.setAttribute("aria-label", dark ? "Light mode" : "Dark mode");
       meta.setAttribute("content", dark ? "#141413" : "#efece4");
     }
     function flip() {
@@ -550,7 +552,7 @@ footer{margin-top:clamp(8px,2vw,24px)}
       root.style.setProperty("--vx", x + "px");
       root.style.setProperty("--vy", y + "px");
       root.style.setProperty("--vr", Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + "px");
-      document.startViewTransition(flip);
+      document.startViewTransition(flip).ready.catch(function () {}); /* a second click mid-sweep skips the first; that is fine */
     });
     sync();
   })();
