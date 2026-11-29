@@ -293,6 +293,9 @@ footer{margin-top:clamp(8px,2vw,24px)}
 :root[data-theme="dark"] #ridge .moon{transform:none}
 :root[data-theme="dark"] #ridge .tw{animation:twinkle 3.2s steps(1) var(--d,0ms) infinite}
 @keyframes twinkle{50%{opacity:.15}}
+:root:not([data-theme="dark"]) #ridge .ray{animation:shine 2.4s steps(1) infinite}
+:root:not([data-theme="dark"]) #ridge .ray.alt{animation-delay:-1.2s}
+@keyframes shine{50%{opacity:.2}}
 #ridge .flag{cursor:pointer}
 #ridge .flag g{transition:transform .25s var(--ease)}
 #ridge .flag:hover g{transform:translateY(-1px)}
@@ -533,7 +536,13 @@ footer{margin-top:clamp(8px,2vw,24px)}
     }
     /* a sun by day and a moon by night; whichever is off duty waits below the hills (see #ridge .orb) */
     out += '<g class="orb sun">';
-    bmp(["....#....", ".#.....#.", "...###...", "..#####..", "#.#####.#", "..#####..", "...###...", ".#.....#.", "....#...."], 160, 11, "#c9973f");
+    bmp([".........", ".........", "...###...", "..#####..", "..#####..", "..#####..", "...###..."], 160, 11, "#c9973f");
+    /* the rays in two sets (straight and diagonal) that take turns dimming by day, as the stars twinkle by night */
+    out += '<g class="ray">';
+    bmp(["....#....", ".........", ".........", ".........", "#.......#", ".........", ".........", ".........", "....#...."], 160, 11, "#c9973f");
+    out += '</g><g class="ray alt">';
+    bmp([".........", ".#.....#.", ".........", ".........", ".........", ".........", ".........", ".#.....#.", "........."], 160, 11, "#c9973f");
+    out += "</g>";
     out += '</g><g class="orb moon">';
     bmp(["..###.", ".##...", "##....", "##....", ".##..#", "..###."], 162, 12, "var(--text)");
     out += "</g>";
