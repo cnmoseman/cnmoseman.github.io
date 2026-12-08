@@ -199,7 +199,6 @@ a.card:hover::after{opacity:1}
 .card .meta{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:14px;border-top:2px solid currentColor}
 .card .meta .st{display:inline-flex;align-items:center;gap:8px}
 .card .meta .st::before{content:"";width:8px;height:8px;background:currentColor}
-.card.soon .meta .st::before{background:transparent;box-shadow:inset 0 0 0 1.5px currentColor}
 /* the HTB card uses the tracker site's own type (Chakra Petch + IBM Plex Mono) so it matches where it leads */
 .card.htb{container-type:inline-size}
 .card.htb h3{font:700 min(72px,100cqi / 9)/.95 "Chakra Petch",var(--f);font-stretch:normal;letter-spacing:-.045em}
@@ -349,7 +348,7 @@ footer{margin-top:clamp(8px,2vw,24px)}
     <h1>Carter Moseman</h1>
     <p>A cybersecurity professional with six years of experience, working toward a degree in cybersecurity and new certifications, building tools for the community, and helping others along their own cyber journey.</p>
     <!-- The "currently" line: edit the text after the dot whenever what you're working on changes. -->
-    <p class="now caps"><i aria-hidden="true"></i>Currently building Hannibal</p>
+    <p class="now caps"><i aria-hidden="true"></i>Now live: Hannibal</p>
     <div class="cta">
       <a class="pbtn roll" href="#projects">Explore projects</a>
       <a class="pbtn ghost roll" href="#certs">View certifications</a>
@@ -380,13 +379,13 @@ footer{margin-top:clamp(8px,2vw,24px)}
         </a>
       </li>
       <li>
-        <div class="card hann soon" aria-labelledby="hann-h">
+        <a class="card hann" href="https://cnmoseman.github.io/Hannibal/" aria-labelledby="hann-h hann-cta">
           <img class="art" src="assets/hannibal-crest.png" alt="" width="856" height="900" loading="lazy">
           <h3 id="hann-h" class="word" aria-label="Hannibal">ĦΔΠΠΙΒΔŁ</h3>
           <p>An offensive security assistant for scope-gated recon, attack-path analysis, and reporting.</p>
           <ul class="tags caps"><li>Recon</li><li>Attack paths</li><li>Reporting</li></ul>
-          <span class="meta caps"><span>In private testing</span><span class="st">Coming soon</span></span>
-        </div>
+          <span class="meta caps"><span id="hann-cta">Meet Hannibal <svg class="ic go" viewBox="0 0 16 16" aria-hidden="true"><use href="#arr"/></svg></span><span class="st">Live</span></span>
+        </a>
       </li>
       <li>
         <a class="card giac" href="giac-index/" aria-labelledby="giac-h giac-cta">
@@ -551,7 +550,7 @@ footer{margin-top:clamp(8px,2vw,24px)}
     front.forEach(function (h, x) { rect(x, H - h, 1, h, "var(--r-front)"); rect(x, H - h, 1, 1, "var(--r-front-top)"); });
     /* each flag links to its project (mouse only: the same links are in the Projects section for keyboards and screen readers) */
     [["#9fef00", .22, "HTB Study Trackers", "https://cnmoseman.github.io/htb-study-trackers/"], ["#c9a37a", .4, "Hemo OS", "https://cnmoseman.github.io/hemo-os/"],
-     ["#c08a3e", .6, "Hannibal", "#projects"], ["#a83a3a", .78, "The Short Stack Method", "giac-index/"]].forEach(function (f) {
+     ["#c08a3e", .6, "Hannibal", "https://cnmoseman.github.io/Hannibal/"], ["#a83a3a", .78, "The Short Stack Method", "giac-index/"]].forEach(function (f) {
       var x = Math.round(W * f[1]), top = H - front[x];
       out += '<a class="flag" href="' + f[3] + '" tabindex="-1"><rect x="' + (x - 2) + '" y="' + (top - 12) + '" width="9" height="12" style="fill:transparent"/><text x="' + (x + 2.5) + '" y="' + (top - 9.5) + '">' + f[2] + "</text><g>";
       rect(x, top - 7, 1, 7, "var(--text)"); rect(x + 1, top - 7, 4, 3, f[0]);
