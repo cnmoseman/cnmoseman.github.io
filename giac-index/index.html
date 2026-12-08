@@ -144,6 +144,12 @@ footer{border-top:1px solid var(--rule);padding-block:30px 44px;margin-top:20px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline;justify-content:space-between;font:500 13px/1.6 var(--mono);color:var(--faint)}
 footer a{border-bottom:1.5px solid var(--rule);text-decoration:none}
 footer a:hover{border-color:var(--red);color:var(--red)}
+/* the CM mark in this guide's red: a way back to the main site */
+footer .by{display:inline-flex;align-items:center;gap:12px}
+footer a.cm{flex:none;display:inline-flex;margin:-8px;padding:8px;border:0;transition:transform .2s}
+footer a.cm:hover{transform:translateY(-2px)}
+footer a.cm img{display:block}
+@media (prefers-reduced-motion:reduce){footer a.cm{transition:none}}
 
 /* jump note */
 .jump{font-size:18px;color:var(--ink2);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:16px 0;margin:10px 0}
@@ -482,7 +488,7 @@ footer a:hover{border-color:var(--red);color:var(--red)}
 </main>
 
 <footer><div class="wrap">
-  <span>The Short Stack Method · How I Index for a GIAC Exam · by Carter Moseman</span>
+  <span class="by"><a class="cm" href="/" aria-label="Carter Moseman, home page"><img src="/assets/logo-giac.svg" width="28" height="28" alt=""></a><span>The Short Stack Method · How I Index for a GIAC Exam · by Carter Moseman</span></span>
   <span><a href="/">cnmoseman.github.io</a> · <a href="mailto:contact@cnm-tx.com">contact@cnm-tx.com</a></span>
 </div></footer>
 <script>
