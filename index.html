@@ -62,7 +62,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Science+Gothic:wdth,wght@125..150,600..700&family=Atkinson+Hyperlegible+Next:wght@400;700&family=Averia+Serif+Libre:wght@400;700&family=Chakra+Petch:wght@400;700&family=Cinzel:wght@600;700&family=IBM+Plex+Mono:wght@600&family=Spectral:ital,wght@0,400;0,700;0,800;1,500&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Science+Gothic:wdth,wght@125..150,600..700&family=Atkinson+Hyperlegible+Next:wght@400;700&family=Averia+Serif+Libre:wght@400;700&family=Chakra+Petch:wght@400;700&family=Cinzel:wght@600;700&family=IBM+Plex+Mono:wght@600&family=Spectral:ital,wght@0,400;0,700;0,800;1,500&family=JetBrains+Mono:wght@400;600&family=Fredoka:wght@500;600&family=Figtree:wght@400;600&display=swap">
 <style>
 /* Personal portfolio. A page with one inverted ticker ribbon across the top, a nav tab hanging from it,
    a centred headline, and pixel-notched buttons and cards. Type: Science Gothic (a revival of Bank Gothic) set wide
@@ -72,7 +72,7 @@
   --bg:#efece4;--text:#1b1a17;--muted:#575349;--dim:#6b665b;--line:#d8d2c4;--site:#1b1a17;--site-ink:#efece4;
   --r-back:#e3ded2;--r-back-top:#d8d2c4;--r-front:#d6cfbf;--r-front-top:#c2baa7;--star:#cbc4b4;--star-hi:#8f887a;
   --htb:#9fef00; --ink:#0d1420; --hemo:#c9a37a; --hemo-ink:#221d19; --hemo-logo:#966b4f;
-  --hann:#171615; --hann-ink:#c08a3e; --giac:#7c2b2b;
+  --hann:#171615; --hann-ink:#c08a3e; --giac:#7c2b2b; --mink:#1d6170; --mink-accent:#c2447a;
   --f:"Atkinson Hyperlegible Next","Helvetica Neue",Arial,sans-serif; --s:"Science Gothic","Arial Black",sans-serif;
   --gutter:clamp(16px,4vw,48px); --ease:cubic-bezier(.16,1,.3,1);
   /* the stepped corner cut used by buttons and cards: top-right and bottom-left, --n deep */
@@ -226,6 +226,17 @@ a.card:hover::after{opacity:1}
 .card.hann .art{right:3%;top:43%;transform:translateY(-50%);width:auto;height:auto;max-width:28%;max-height:56%;filter:drop-shadow(0 8px 20px rgba(0,0,0,.45))}
 .card.hann p{max-width:33ch}
 .card.hann .meta{border-top-color:color-mix(in srgb,var(--hann-ink) 45%,transparent)}
+/* Minkix (not out yet): its logo is used as a mask so it takes the card's text colour */
+.card.mink{background-color:var(--mink);color:#eef6f4;font-family:"Figtree",var(--f)}
+.card.mink h3{margin-block:auto;padding-top:14px;display:flex;justify-content:center}
+.card.mink .lm{display:block;width:min(100%,520px);aspect-ratio:1200/247;background:currentColor;
+  -webkit-mask:url(assets/minkix-logo.png) center/contain no-repeat;mask:url(assets/minkix-logo.png) center/contain no-repeat}
+.card.mink p.lead{font:600 clamp(20px,2.1vw,25px)/1.2 "Fredoka",var(--f)}
+.card.mink .caps{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:600;font-stretch:normal;letter-spacing:.08em}
+.card.mink .meta{border-top-color:rgba(238,246,244,.45)}
+.card.mink .meta .st{padding:8px 13px;border-radius:99px;background:var(--mink-accent);color:#fff}
+.card.mink .meta .st::before{border-radius:50%}
+.card.soon .meta .st::before{background:transparent;box-shadow:inset 0 0 0 1.5px currentColor}
 @container (max-width:560px){
   .card.hann .art{display:none}
   .card.hann p{max-width:none}
@@ -357,7 +368,7 @@ footer{margin-top:clamp(8px,2vw,24px)}
   </section>
 
   <section class="sec page" id="projects" aria-labelledby="projects-h">
-    <div class="sec-h"><span class="caps" id="project-count">4 projects</span><h2 id="projects-h">Projects</h2></div>
+    <div class="sec-h"><span class="caps" id="project-count">5 projects</span><h2 id="projects-h">Projects</h2></div>
     <!-- To add a project: copy one <li> below, give its .card a background color, and update the count above. -->
     <ul class="projects">
       <li>
@@ -396,6 +407,14 @@ footer{margin-top:clamp(8px,2vw,24px)}
           <ul class="tags caps"><li>Guide</li><li>Exam prep</li><li>Indexing</li></ul>
           <span class="meta caps"><span id="giac-cta">Read the guide <svg class="ic go" viewBox="0 0 16 16" aria-hidden="true"><use href="#arr"/></svg></span><span class="st">Live</span></span>
         </a>
+      </li>
+      <li>
+        <div class="card mink soon" role="group" aria-labelledby="mink-h">
+          <h3 id="mink-h"><span class="lm" role="img" aria-label="Minkix"></span></h3>
+          <p class="lead">Something's stirring in the burrow.</p>
+          <p>A new tool, in the works.</p>
+          <span class="meta caps"><span>In development</span><span class="st">Coming soon</span></span>
+        </div>
       </li>
     </ul>
   </section>
