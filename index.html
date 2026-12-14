@@ -177,6 +177,8 @@ section[id]{scroll-margin-top:124px}
 
 /* project cards: each in its project's colour, with the stepped corner cut */
 .projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;list-style:none;margin:0;padding:0}
+/* an odd card left alone on the last row sits in the middle */
+.projects > li:last-child:nth-child(odd){grid-column:1 / -1;justify-self:center;width:calc(50% - 10px)}
 .card{--n:22px;position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;gap:14px;height:100%;min-height:420px;padding:clamp(24px,3vw,36px);text-decoration:none;overflow:hidden;clip-path:var(--notch);transition:--n .35s var(--ease)}
 a.card:hover,a.card:focus-visible{--n:8px}
 .card.htb{background-color:var(--htb);color:var(--ink)}
@@ -312,7 +314,7 @@ footer{margin-top:clamp(8px,2vw,24px)}
 #ridge .flag:hover text{opacity:1}
 .foot{align-items:center;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding:18px var(--gutter) 26px;background:var(--r-front);color:var(--muted);font-size:14px}
 
-@media (max-width:860px){.tab{display:none}.bar{grid-template-columns:1fr auto}.projects,.certs{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:860px){.tab{display:none}.bar{grid-template-columns:1fr auto}.projects,.certs{grid-template-columns:minmax(0,1fr)}.projects > li:last-child:nth-child(odd){width:100%}}
 @media (max-width:520px){.home span{display:none}.certs .row{grid-template-columns:88px minmax(0,1fr) auto}.certs .wip .row{grid-template-columns:88px minmax(0,1fr) auto}.certs .wip i{grid-column:2;grid-row:2}.certs .wip .chev{grid-column:3;grid-row:1}.card{--n:16px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
@@ -360,7 +362,7 @@ footer{margin-top:clamp(8px,2vw,24px)}
     <h1>Carter Moseman</h1>
     <p>A cybersecurity professional with six years of experience, working toward a degree in cybersecurity and new certifications, building tools for the community, and helping others along their own cyber journey.</p>
     <!-- The "currently" line: edit the text after the dot whenever what you're working on changes. -->
-    <p class="now caps"><i aria-hidden="true"></i>Now live: Hannibal</p>
+    <p class="now caps"><i aria-hidden="true"></i>Working on: Minkix</p>
     <div class="cta">
       <a class="pbtn roll" href="#projects">Explore projects</a>
       <a class="pbtn ghost roll" href="#certs">View certifications</a>
@@ -412,7 +414,6 @@ footer{margin-top:clamp(8px,2vw,24px)}
         <div class="card mink soon" role="group" aria-labelledby="mink-h">
           <h3 id="mink-h"><span class="lm" role="img" aria-label="Minkix"></span></h3>
           <p class="lead">Something's stirring in the burrow.</p>
-          <p>A new tool, in the works.</p>
           <span class="meta caps"><span>In development</span><span class="st">Coming soon</span></span>
         </div>
       </li>
