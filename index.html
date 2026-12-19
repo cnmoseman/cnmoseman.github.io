@@ -62,7 +62,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Science+Gothic:wdth,wght@125..150,600..700&family=Atkinson+Hyperlegible+Next:wght@400;700&family=Averia+Serif+Libre:wght@400;700&family=Chakra+Petch:wght@400;700&family=Cinzel:wght@600;700&family=IBM+Plex+Mono:wght@600&family=Spectral:ital,wght@0,400;0,700;0,800;1,500&family=JetBrains+Mono:wght@400;600&family=Fredoka:wght@500;600&family=Figtree:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Science+Gothic:wdth,wght@125..150,600..700&family=Atkinson+Hyperlegible+Next:wght@400;700&family=Averia+Serif+Libre:wght@400;700&family=Chakra+Petch:wght@400;700&family=Cinzel:wght@600;700&family=IBM+Plex+Mono:wght@600&family=Spectral:ital,wght@0,400;0,700;0,800;1,500&family=JetBrains+Mono:wght@400;600&family=IM+Fell+English+SC&family=Libre+Caslon+Text:wght@400;700&family=Source+Sans+3:wght@400;700&family=Fredoka:wght@500;600&family=Figtree:wght@400;600&display=swap">
 <style>
 /* Personal portfolio. A page with one inverted ticker ribbon across the top, a nav tab hanging from it,
    a centred headline, and pixel-notched buttons and cards. Type: Science Gothic (a revival of Bank Gothic) set wide
@@ -176,7 +176,7 @@ section[id]{scroll-margin-top:124px}
 .sec-h .caps{color:var(--dim);font-variant-numeric:tabular-nums}
 
 /* project cards: each in its project's colour, with the stepped corner cut */
-.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;list-style:none;margin:0;padding:0}
+.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:20px;list-style:none;margin:0;padding:0}
 /* an odd card left alone on the last row sits in the middle */
 .projects > li:last-child:nth-child(odd){grid-column:1 / -1;justify-self:center;width:calc(50% - 10px)}
 .card{--n:22px;position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;gap:14px;height:100%;min-height:420px;padding:clamp(24px,3vw,36px);text-decoration:none;overflow:hidden;clip-path:var(--notch);transition:--n .35s var(--ease)}
@@ -228,6 +228,15 @@ a.card:hover::after{opacity:1}
 .card.hann .art{right:3%;top:43%;transform:translateY(-50%);width:auto;height:auto;max-width:28%;max-height:56%;filter:drop-shadow(0 8px 20px rgba(0,0,0,.45))}
 .card.hann p{max-width:33ch}
 .card.hann .meta{border-top-color:color-mix(in srgb,var(--hann-ink) 45%,transparent)}
+/* Two Lungs uses its own maroon, gold and type; the artwork is pinned to the top right and sized to stay clear of the title and text */
+.card.lungs{background:radial-gradient(120% 90% at 82% 20%,#3d1018,#1c070b 70%);color:#f3e6cf;font-family:"Source Sans 3",var(--f);container-type:inline-size}
+.card.lungs .head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.card.lungs .art{position:absolute;z-index:0;top:clamp(24px,3vw,36px);right:clamp(24px,3vw,36px);width:auto;height:min(36cqi,162px);filter:drop-shadow(0 8px 18px rgba(0,0,0,.5))}
+.card.lungs h3{font-family:"IM Fell English SC",Georgia,serif;font-weight:400;font-stretch:normal;letter-spacing:.02em;line-height:1;font-size:min(72px,13cqi);color:#f2d684;min-width:0}
+.card.lungs p{font-family:"Libre Caslon Text",Georgia,serif;font-size:16px;line-height:1.55;max-width:44ch}
+.card.lungs .caps{font-family:"Source Sans 3",var(--f);font-weight:700;font-stretch:normal;letter-spacing:.1em;font-size:12.5px}
+.card.lungs .tags li{border-color:rgba(214,171,76,.5)}
+.card.lungs .meta{border-top-color:rgba(214,171,76,.6);color:#f2d684}
 /* Minkix (not out yet): its logo is used as a mask so it takes the card's text colour */
 .card.mink{background-color:var(--mink);color:#eef6f4;font-family:"Figtree",var(--f)}
 .card.mink h3{margin-block:auto;padding-top:14px;display:flex;justify-content:center}
@@ -370,7 +379,7 @@ footer{margin-top:clamp(8px,2vw,24px)}
   </section>
 
   <section class="sec page" id="projects" aria-labelledby="projects-h">
-    <div class="sec-h"><span class="caps" id="project-count">5 projects</span><h2 id="projects-h">Projects</h2></div>
+    <div class="sec-h"><span class="caps" id="project-count">6 projects</span><h2 id="projects-h">Projects</h2></div>
     <!-- To add a project: copy one <li> below, give its .card a background color, and update the count above. -->
     <ul class="projects">
       <li>
@@ -408,6 +417,14 @@ footer{margin-top:clamp(8px,2vw,24px)}
           <p>How I index for a GIAC exam.</p>
           <ul class="tags caps"><li>Guide</li><li>Exam prep</li><li>Indexing</li></ul>
           <span class="meta caps"><span id="giac-cta">Read the guide <svg class="ic go" viewBox="0 0 16 16" aria-hidden="true"><use href="#arr"/></svg></span><span class="st">Live</span></span>
+        </a>
+      </li>
+      <li>
+        <a class="card lungs" href="https://cnmoseman.github.io/TwoLungs/" aria-labelledby="lungs-h lungs-cta">
+          <div class="head"><h3 id="lungs-h">Two Lungs</h3><img class="art" src="https://cnmoseman.github.io/TwoLungs/assets/brand/two-lungs.webp" alt="" width="1170" height="1240" loading="lazy"></div>
+          <p>A Catholic prayer app: the Eastern and Western Rosaries bead by bead, prayers of the Mass and the Divine Liturgy, and a voice that prays along.</p>
+          <ul class="tags caps"><li>Prayer app</li><li>Rosary</li><li>East and West</li></ul>
+          <span class="meta caps"><span id="lungs-cta">Open Two Lungs <svg class="ic go" viewBox="0 0 16 16" aria-hidden="true"><use href="#arr"/></svg></span><span class="st">Live</span></span>
         </a>
       </li>
       <li>
@@ -570,8 +587,9 @@ footer{margin-top:clamp(8px,2vw,24px)}
     back.forEach(function (h, x) { rect(x, H - h, 1, h, "var(--r-back)"); rect(x, H - h, 1, 1, "var(--r-back-top)"); });
     front.forEach(function (h, x) { rect(x, H - h, 1, h, "var(--r-front)"); rect(x, H - h, 1, 1, "var(--r-front-top)"); });
     /* each flag links to its project (mouse only: the same links are in the Projects section for keyboards and screen readers) */
-    [["#9fef00", .22, "HTB Study Trackers", "https://cnmoseman.github.io/htb-study-trackers/"], ["#c9a37a", .4, "Hemo OS", "https://cnmoseman.github.io/hemo-os/"],
-     ["#c08a3e", .6, "Hannibal", "https://cnmoseman.github.io/hannibal/"], ["#a83a3a", .78, "The Short Stack Method", "giac-index/"]].forEach(function (f) {
+    [["#9fef00", .22, "HTB Study Trackers", "https://cnmoseman.github.io/htb-study-trackers/"], ["#c9a37a", .36, "Hemo OS", "https://cnmoseman.github.io/hemo-os/"],
+     ["#c08a3e", .5, "Hannibal", "https://cnmoseman.github.io/hannibal/"], ["#a83a3a", .64, "The Short Stack Method", "giac-index/"],
+     ["#d6ab4c", .78, "Two Lungs", "https://cnmoseman.github.io/TwoLungs/"]].forEach(function (f) {
       var x = Math.round(W * f[1]), top = H - front[x];
       out += '<a class="flag" href="' + f[3] + '" tabindex="-1"><rect x="' + (x - 2) + '" y="' + (top - 12) + '" width="9" height="12" style="fill:transparent"/><text x="' + (x + 2.5) + '" y="' + (top - 9.5) + '">' + f[2] + "</text><g>";
       rect(x, top - 7, 1, 7, "var(--text)"); rect(x + 1, top - 7, 4, 3, f[0]);
