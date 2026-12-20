@@ -214,7 +214,9 @@ a.card:hover::after{opacity:1}
 /* the Hemo card: the wordmark as its title, the lizard kept clear of it, and the Hemo OS page's own body font */
 .card.hemo h3{font-size:clamp(28px,3vw,42px);line-height:1}
 .card.hemo .wm{height:auto;width:7.8em}
-.card.hemo .art{width:min(46%,290px,calc(93% - clamp(24px,3vw,36px) - 8.58 * clamp(28px,3vw,42px) - 20px))}
+.card.hemo .art{top:4.5%;right:3%;width:min(46%,290px,calc(97% - clamp(24px,3vw,36px) - 7.8 * clamp(28px,3vw,42px) - 12px))}
+/* on phones there is more room above the wordmark than beside it */
+@media (max-width:520px){.card.hemo .art{width:max(calc(97% - 254.4px),min(26%,calc(130vw - 392px)))}}
 .card.hemo p{font-family:"Averia Serif Libre","Georgia",serif}
 /* The Short Stack Method (GIAC guide) card: oxblood field, Spectral title, a thumb edge numbered 01-14 like the guide's section rail */
 .card.giac{background-color:var(--giac);color:#f3ede0;font-family:"Spectral","Georgia",serif;padding-right:46px;container-type:inline-size}
@@ -228,6 +230,8 @@ a.card:hover::after{opacity:1}
    bronze hairline and ::before lays the ground 1px inside it, cut to the same stepped shape. */
 .card.hann{background-color:color-mix(in srgb,var(--hann-ink) 42%,#000);color:var(--hann-ink);container-type:inline-size}
 .card.hann::before{content:"";position:absolute;inset:1px;z-index:-2;background:var(--hann);clip-path:var(--notch)}
+/* watermark: the left half of the elephant's face, cut off by the card's right edge */
+.card.hann .wmk{position:absolute;z-index:-1;pointer-events:none;right:0;top:50%;height:104%;aspect-ratio:380 / 765;transform:translateY(-50%);background:var(--hann-ink);opacity:.13;-webkit-mask:url(assets/hannibal-elephant.webp) left center / auto 100% no-repeat;mask:url(assets/hannibal-elephant.webp) left center / auto 100% no-repeat}
 .card.hann h3.word{font-family:"Cinzel",Georgia,serif;font-weight:700;font-stretch:normal;letter-spacing:.012em;line-height:1;font-size:min(56px,11.5cqi)}
 .card.hann .art{right:3%;top:43%;transform:translateY(-50%);width:auto;height:auto;max-width:28%;max-height:56%;filter:drop-shadow(0 8px 20px rgba(0,0,0,.45))}
 .card.hann p{max-width:33ch}
@@ -235,8 +239,8 @@ a.card:hover::after{opacity:1}
 /* Two Lungs uses its own maroon, gold and type; the artwork is pinned to the top right and sized to stay clear of the title and text */
 .card.lungs{background:radial-gradient(120% 90% at 82% 20%,#3d1018,#1c070b 70%);color:#f3e6cf;font-family:"Source Sans 3",var(--f);container-type:inline-size}
 .card.lungs .head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
-.card.lungs .art{position:absolute;z-index:0;top:clamp(12px,1.5vw,18px);right:clamp(12px,1.5vw,18px);width:auto;height:min(40cqi,182px);filter:drop-shadow(0 8px 18px rgba(0,0,0,.5))}
-.card.lungs h3{font-family:"IM Fell English SC",Georgia,serif;font-weight:400;font-stretch:normal;letter-spacing:.02em;line-height:1;font-size:min(72px,13cqi);color:#f2d684;min-width:0}
+.card.lungs .art{position:absolute;z-index:-1;top:clamp(10px,1.2vw,14px);right:clamp(10px,1.2vw,14px);width:auto;height:min(54cqi,248px);filter:drop-shadow(0 8px 18px rgba(0,0,0,.5));-webkit-mask-image:linear-gradient(#000 58%,transparent 91%);mask-image:linear-gradient(#000 58%,transparent 91%)}
+.card.lungs h3{font-family:"IM Fell English SC",Georgia,serif;font-weight:400;font-stretch:normal;letter-spacing:.02em;line-height:1;font-size:min(72px,13cqi);color:#f2d684;min-width:0;text-shadow:0 0 14px #1c070b,0 0 5px #1c070b,0 2px 0 rgba(28,7,11,.9)}
 .card.lungs p{font-family:"Libre Caslon Text",Georgia,serif;font-size:16px;line-height:1.55;max-width:44ch}
 .card.lungs .caps{font-family:"Source Sans 3",var(--f);font-weight:700;font-stretch:normal;letter-spacing:.1em;font-size:12.5px}
 .card.lungs .tags li{border-color:rgba(214,171,76,.5)}
@@ -407,6 +411,7 @@ footer{margin-top:clamp(8px,2vw,24px)}
       </li>
       <li>
         <a class="card hann" href="https://cnmoseman.github.io/hannibal/" aria-labelledby="hann-h hann-cta">
+          <span class="wmk" aria-hidden="true"></span>
           <img class="art" src="assets/hannibal-crest.png" alt="" width="856" height="900" loading="lazy">
           <h3 id="hann-h" class="word" aria-label="Hannibal">ĦΔΠΠΙΒΔŁ</h3>
           <p>An offensive security assistant for scope-gated recon, attack-path analysis, and reporting.</p>
